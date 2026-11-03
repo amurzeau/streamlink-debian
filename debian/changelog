@@ -1,3 +1,9 @@
+streamlink (8.6.3-1) UNRELEASED; urgency=medium
+
+  * New upstream version 8.6.3
+
+ -- Alexis Murzeau <amubtdx@gmail.com>  Tue, 03 Nov 2026 23:38:04 +0100
+
 streamlink (8.6.2-1) unstable; urgency=medium
 
   * New upstream version 8.6.2
