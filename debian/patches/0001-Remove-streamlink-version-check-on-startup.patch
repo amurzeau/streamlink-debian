@@ -25,10 +25,10 @@ index 5a4d1f7..9c7b7d3 100644
              Default is "no".
          """,
 diff --git a/src/streamlink_cli/main.py b/src/streamlink_cli/main.py
-index 5ea7463..12f823b 100644
+index 97425c0..1b47fa9 100644
 --- a/src/streamlink_cli/main.py
 +++ b/src/streamlink_cli/main.py
-@@ -1010,7 +1010,7 @@ def setup(parser: ArgumentParser) -> None:
+@@ -1029,7 +1029,7 @@ def setup(parser: ArgumentParser) -> None:
  def run(parser: ArgumentParser) -> int:
      exit_code = 0
  
