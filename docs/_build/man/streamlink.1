@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "STREAMLINK" "1" "Oct 29, 2026" "8.6.3" "Streamlink"
+.TH "STREAMLINK" "1" "Dec 27, 2026" "8.7.0" "Streamlink"
 .SH NAME
 streamlink \- extracts streams from various services and pipes them into a video player of choice
 .SH SYNOPSIS
@@ -125,6 +125,21 @@ merged on top of each other where the last config has highest priority.
 .TP
 .B \-\-no\-config
 Disable loading any default or custom config files.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-args\-from\-stdin
+Make Streamlink additionally read CLI arguments from standard input.
+.sp
+Arguments from stdin have a higher priority than arguments read from config files,
+but a lower priority than arguments provided via the command\-line.
+.sp
+The format is one argument per line without leading dashes, similar to the config file format,
+with a mandatory newline character at the end.
+.sp
+The input stream is read until two consecutive newline characters are found or until EOF is reached.
+.sp
+When using this option, user prompts and data passthrough to players will be disabled.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1455,6 +1470,13 @@ Supported codecs are h264, h265 and av1. Set to \(dqh264,h265,av1\(dq to enable 
 .sp
 Higher quality streams may only be available by enabling h265 or av1.
 Lower quality streams which are re\-encoded on Twitch\(aqs end may still be h264, even if not requested.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-twitch\-auth\-token TOKEN
+Add authentication data that can prevent ads. See the plugin\-specific documentation for more information.
+.sp
+This is an alias for \fI\%\-\-twitch\-api\-header=\(dqAuthorization=OAuth TOKEN\(dq\fP, but treated as sensitive data.
 .UNINDENT
 .INDENT 0.0
 .TP

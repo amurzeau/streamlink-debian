@@ -53,7 +53,7 @@ class TestConsoleOutputStreamFeatureDetection:
     @pytest.fixture()
     def stream(self, request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch, stream: TextIOWrapper):
         isatty = getattr(request, "param", True)
-        setattr(stream, "isatty", lambda: isatty)  # ruff: ignore[set-attr-with-constant]
+        setattr(stream, "isatty", lambda: isatty)  # ruff: ignore[setattr-with-constant]
 
         return stream
 
@@ -124,7 +124,7 @@ class TestConsoleOutputStream:
             return len(msg)
 
         fakebuffer: list[Buffer] = []
-        buffer.write = fakewrite  # type: ignore[method-assign, ty:invalid-assignment]
+        buffer.write = fakewrite  # type: ignore[method-assign]
 
         assert console_output_stream.write("foo") == 0
         assert fakebuffer == []
@@ -162,7 +162,7 @@ class TestConsoleOutputStreamANSI:
             return len(msg)
 
         fakebuffer: list[Buffer] = []
-        buffer.write = fakewrite  # type: ignore[method-assign, ty:invalid-assignment]
+        buffer.write = fakewrite  # type: ignore[method-assign]
 
         return fakebuffer
 

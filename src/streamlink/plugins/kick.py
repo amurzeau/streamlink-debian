@@ -85,7 +85,7 @@ class KickHLSStreamWorker(HLSStreamWorker):
         if self.stream.low_latency:
             self.reload_time = "segment"
 
-    def process_segments(self, playlist: KickM3U8):  # type: ignore[override, ty:invalid-method-override]
+    def process_segments(self, playlist: KickM3U8):  # type: ignore[override, ty:incompatible-method-override]
         # ignore prefetch segments if not LL streaming
         if not self.stream.low_latency:
             playlist.segments = [segment for segment in playlist.segments if not segment.prefetch]
@@ -317,7 +317,7 @@ class Kick(Plugin):
             self.url,
             schema=validate.Schema(
                 validate.parse_html(),
-                validate.xml_xpath_string(".//script[contains(text(),'channel_id')][1]/text()"),
+                validate.xml_xpath_string("..//script[contains(text(),'channel_id')][1]/text()"),
                 validate.none_or_all(
                     validate.nextjs_inline_rsc(),
                     validate.transform(lambda data: next(search_dict(data, "channel_id"), None)),

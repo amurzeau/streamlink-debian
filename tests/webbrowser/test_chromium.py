@@ -102,7 +102,7 @@ class TestFallbacks:
         monkeypatch.setattr("streamlink.webbrowser.chromium.is_win32", False)
         monkeypatch.setattr("streamlink.webbrowser.chromium.is_darwin", True)
         monkeypatch.setattr("streamlink.webbrowser.chromium.Path", PurePosixPath)
-        PurePosixPath.home = lambda: PurePosixPath("/Users/user")  # type: ignore[attr-defined, ty:unresolved-attribute]
+        PurePosixPath.home = lambda: PurePosixPath("/Users/user")  # type: ignore[attr-defined, ty:missing-attribute]
         assert ChromiumWebbrowser.fallback_paths() == [
             "/Applications/Chromium.app/Contents/MacOS/Chromium",
             "/Users/user/Applications/Chromium.app/Contents/MacOS/Chromium",
@@ -160,14 +160,14 @@ async def test_launch(
         assert param_user_data_dir is not None
 
         user_data_dir = Path(param_user_data_dir[len("--user-data-dir=") :])
-        assert user_data_dir.exists()  # ruff: ignore[blocking-path-method-in-async-function]
+        assert user_data_dir.exists()  # ruff: ignore[blocking-path-call-in-async-function]
 
         # turn the 0.5s sleep() call at the end into a 0.5ms sleep() call
         # autojump_clock=0 would trigger the process's kill() fallback immediately and raise a warning
         mock_clock.rate = 1000
 
     assert process.poll() == (1 if is_win32 else -SIGTERM), "Process has been terminated"
-    assert not user_data_dir.exists()  # ruff: ignore[blocking-path-method-in-async-function]
+    assert not user_data_dir.exists()  # ruff: ignore[blocking-path-call-in-async-function]
 
 
 @pytest.mark.parametrize(

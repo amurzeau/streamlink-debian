@@ -22,6 +22,7 @@ _shtab_streamlink_options=(
   "--auto-version-check[Enable or disable the automatic check for a new version of Streamlink.]:{yes,true,1,on,no,false,0,off}:"
   "*--config[Load options from this config file.]:FILENAME:"
   "--no-config[Disable loading any default or custom config files.]"
+  "--args-from-stdin[Make Streamlink additionally read CLI arguments from standard input.]"
   "--locale[Override the system\'s locale setting, for selecting the preferred subtitle and audio language.]:LOCALE:"
   {-l,--loglevel}"[Set the log message threshold.]:LEVEL:(none critical error warning info debug trace all)"
   "--logformat[Set a custom logging format.]:FORMAT:"
@@ -155,6 +156,7 @@ _shtab_streamlink_options=(
   "--twitcasting-password[Password for private Twitcasting streams.]:PASSWORD:"
   "--twitch-low-latency[Enables low latency streaming by prefetching HLS segments.]"
   "--twitch-supported-codecs[A comma-separated list of codec names which signals Twitch the client\'s stream codec preference.]:CODECS:"
+  "--twitch-auth-token[Add authentication data that can prevent ads. See the plugin-specific documentation for more information.]:TOKEN:"
   "*--twitch-api-header[A header to add to each Twitch API HTTP request.]:KEY=VALUE:"
   "*--twitch-access-token-param[A parameter to add to the API request for acquiring the streaming access token.]:KEY=VALUE:"
   "--twitch-force-client-integrity[Don\'t attempt requesting the streaming access token without a client-integrity token.]"
@@ -208,7 +210,17 @@ typeset -A opt_args
 
 if [[ $zsh_eval_context[-1] == eval ]]; then
   # eval/source/. command, register function for later
-  compdef _shtab_streamlink -N streamlink
+  _shtab_streamlink_register() {
+    # `compdef` is defined by `compinit`
+    if (( $+functions[compdef] )); then
+      compdef _shtab_streamlink -N streamlink
+      # drop registration hook (avoid multiple `compdef` calls)
+      add-zsh-hook -d precmd _shtab_streamlink_register
+    fi
+  }
+  # register completer before next prompt
+  autoload -Uz add-zsh-hook
+  add-zsh-hook precmd _shtab_streamlink_register
 else
   # autoload from fpath, call function directly
   _shtab_streamlink "$@"
