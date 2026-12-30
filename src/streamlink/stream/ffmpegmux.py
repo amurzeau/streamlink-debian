@@ -105,7 +105,7 @@ class FFMPEGMuxer(StreamIO):
 
     errorlog: int | TextIO
 
-    process: subprocess.Popen | None
+    process: subprocess.Popen[bytes] | None
 
     @classmethod
     def is_usable(cls, session):
@@ -263,8 +263,8 @@ class FFMPEGMuxer(StreamIO):
 
         return self
 
-    def read(self, size=-1):
-        return self.process.stdout.read(size)  # type: ignore[attr-defined, ty:unresolved-attribute]
+    def read(self, size: int = -1, /) -> bytes:
+        return self.process.stdout.read(size)  # type: ignore[union-attr, ty:missing-union-attribute]
 
     def close(self):
         if self.closed:
@@ -274,7 +274,7 @@ class FFMPEGMuxer(StreamIO):
         if self.process:
             # kill ffmpeg
             self.process.kill()
-            self.process.stdout.close()  # type: ignore[attr-defined, ty:unresolved-attribute]
+            self.process.stdout.close()  # type: ignore[attr-defined, ty:missing-union-attribute]
 
             executor = concurrent.futures.ThreadPoolExecutor()
 

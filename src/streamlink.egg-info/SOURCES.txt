@@ -162,6 +162,7 @@ src/streamlink/plugins/huya.py
 src/streamlink/plugins/invintus.py
 src/streamlink/plugins/kick.py
 src/streamlink/plugins/kugou.py
+src/streamlink/plugins/la7tv.py
 src/streamlink/plugins/livestream.py
 src/streamlink/plugins/lnk.py
 src/streamlink/plugins/lrt.py
@@ -202,6 +203,7 @@ src/streamlink/plugins/ruv.py
 src/streamlink/plugins/sbscokr.py
 src/streamlink/plugins/showroom.py
 src/streamlink/plugins/soop.py
+src/streamlink/plugins/sport1.py
 src/streamlink/plugins/sportal.py
 src/streamlink/plugins/sportschau.py
 src/streamlink/plugins/ssh101.py
@@ -325,6 +327,7 @@ src/streamlink_cli/constants.py
 src/streamlink_cli/exceptions.py
 src/streamlink_cli/main.py
 src/streamlink_cli/py.typed
+src/streamlink_cli/setup_args.py
 src/streamlink_cli/show_matchers.py
 src/streamlink_cli/streamrunner.py
 src/streamlink_cli/console/__init__.py
@@ -460,6 +463,7 @@ tests/plugins/test_huya.py
 tests/plugins/test_invintus.py
 tests/plugins/test_kick.py
 tests/plugins/test_kugou.py
+tests/plugins/test_la7tv.py
 tests/plugins/test_livestream.py
 tests/plugins/test_lnk.py
 tests/plugins/test_lrt.py
@@ -500,6 +504,7 @@ tests/plugins/test_ruv.py
 tests/plugins/test_sbscokr.py
 tests/plugins/test_showroom.py
 tests/plugins/test_soop.py
+tests/plugins/test_sport1.py
 tests/plugins/test_sportal.py
 tests/plugins/test_sportschau.py
 tests/plugins/test_ssh101.py

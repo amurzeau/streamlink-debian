@@ -720,7 +720,7 @@ class TestTwitchAPIAccessToken:
         mock = requests_mock.post("https://gql.twitch.tv/gql", **getattr(request, "param", {"json": {}}))
         yield mock
         assert mock.call_count > 0
-        payload = mock.last_request.json()  # type: ignore[union-attr, ty:unresolved-attribute]
+        payload = mock.last_request.json()  # type: ignore[union-attr, ty:missing-union-attribute]
         assert tuple(sorted(payload.keys())) == ("extensions", "operationName", "variables")
         assert payload.get("operationName") == "PlaybackAccessToken"
         assert payload.get("extensions") == {
@@ -733,7 +733,7 @@ class TestTwitchAPIAccessToken:
     @pytest.fixture()
     def _assert_live(self, mock: rm.Mocker):
         yield
-        assert mock.last_request.json().get("variables") == {  # type: ignore[union-attr, ty:unresolved-attribute]
+        assert mock.last_request.json().get("variables") == {  # type: ignore[union-attr, ty:missing-union-attribute]
             "isLive": True,
             "isVod": False,
             "login": "channelname",
@@ -745,7 +745,7 @@ class TestTwitchAPIAccessToken:
     @pytest.fixture()
     def _assert_vod(self, mock: rm.Mocker):
         yield
-        assert mock.last_request.json().get("variables") == {  # type: ignore[union-attr, ty:unresolved-attribute]
+        assert mock.last_request.json().get("variables") == {  # type: ignore[union-attr, ty:missing-union-attribute]
             "isLive": False,
             "isVod": True,
             "login": "",
@@ -757,7 +757,7 @@ class TestTwitchAPIAccessToken:
     @pytest.mark.parametrize(
         ("plugin", "exp_headers", "exp_variables"),
         [
-            (
+            pytest.param(
                 {},
                 {"Client-ID": TwitchAPI.CLIENT_ID},
                 {
@@ -768,8 +768,9 @@ class TestTwitchAPIAccessToken:
                     "playerType": "embed",
                     "platform": "site",
                 },
+                id="no-plugin-arguments",
             ),
-            (
+            pytest.param(
                 {
                     "api-header": [
                         ("Authorization", "invalid data"),
@@ -794,6 +795,25 @@ class TestTwitchAPIAccessToken:
                     "platform": "other",
                     "specialVariable": "specialValue",
                 },
+                id="plugin-arguments",
+            ),
+            pytest.param(
+                {
+                    "auth-token": "0123456789abcdefghijklmnopqrst",
+                },
+                {
+                    "Client-ID": TwitchAPI.CLIENT_ID,
+                    "Authorization": "OAuth 0123456789abcdefghijklmnopqrst",
+                },
+                {
+                    "isLive": True,
+                    "isVod": False,
+                    "login": "channelname",
+                    "vodID": "",
+                    "playerType": "embed",
+                    "platform": "site",
+                },
+                id="auth-token-argument",
             ),
         ],
         indirect=["plugin"],
@@ -801,13 +821,13 @@ class TestTwitchAPIAccessToken:
     def test_plugin_options(self, plugin: Twitch, mock: rm.Mocker, exp_headers: dict, exp_variables: dict):
         with pytest.raises(PluginError):
             plugin._access_token(True, "channelname")
-        requestheaders = dict(mock.last_request._request.headers)  # type: ignore[union-attr, ty:unresolved-attribute]
+        requestheaders = dict(mock.last_request._request.headers)  # type: ignore[union-attr, ty:missing-union-attribute]
         for header in plugin.session.http.headers.keys():
             del requestheaders[header]
         del requestheaders["Content-Type"]
         del requestheaders["Content-Length"]
         assert requestheaders == exp_headers
-        assert mock.last_request.json().get("variables") == exp_variables  # type: ignore[union-attr, ty:unresolved-attribute]
+        assert mock.last_request.json().get("variables") == exp_variables  # type: ignore[union-attr, ty:missing-union-attribute]
 
     @pytest.mark.parametrize(
         ("session", "mock"),

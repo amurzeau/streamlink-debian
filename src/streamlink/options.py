@@ -47,7 +47,7 @@ class Options(dict[str, Any]):
         super().clear()
         self.update(self._defaults)
 
-    def get(self, key: str) -> Any:  # type: ignore[override, ty:invalid-method-override]
+    def get(self, key: str) -> Any:  # type: ignore[override, ty:incompatible-method-override]
         """Get the stored value of a specific key"""
 
         normalized = self._normalize_key(key)
@@ -80,7 +80,7 @@ class Options(dict[str, Any]):
         super().__setitem__(normalized, value)
 
     # noinspection PyMethodOverriding
-    def update(self, options: Mapping[str, Any]) -> None:  # type: ignore[override, ty:invalid-method-override]
+    def update(self, options: Mapping[str, Any]) -> None:  # type: ignore[override, ty:incompatible-method-override]
         """Merge options"""
 
         for key, value in options.items():
@@ -106,10 +106,10 @@ class Argument:
         nargs: int | Literal["?", "*", "+"] | None = None,
         const: Any = None,
         default: Any = None,
-        type: Callable[[Any], _TChoices | Any] | None = None,  # ruff: ignore[builtin-argument-shadowing]
+        type: Callable[[Any], _TChoices | Any] | None = None,  # ruff: ignore[builtin-parameter-shadowing]
         choices: _TChoices | None = None,
         required: bool = False,
-        help: str | None = None,  # ruff: ignore[builtin-argument-shadowing]
+        help: str | None = None,  # ruff: ignore[builtin-parameter-shadowing]
         metavar: str | list[str] | tuple[str, ...] | None = None,
         dest: str | None = None,
         # additional `Argument()` keywords
@@ -267,7 +267,7 @@ class Arguments(dict[str, Argument]):
         # keep the initial arguments of the constructor in reverse order (see __iter__())
         super().__init__({arg.name: arg for arg in reversed(args)})
 
-    def __iter__(self) -> Iterator[Argument]:  # type: ignore[override, ty:invalid-method-override]
+    def __iter__(self) -> Iterator[Argument]:  # type: ignore[override, ty:incompatible-method-override]
         # iterate in reverse order due to add() being called by multiple pluginargument decorators in reverse order
         return reversed(self.values())
 
