@@ -12,7 +12,7 @@ Bug-Debian: https://bugs.debian.org/750502
  3 files changed, 2 insertions(+), 16 deletions(-)
 
 diff --git a/src/streamlink_cli/argparser.py b/src/streamlink_cli/argparser.py
-index 5a4d1f7..9c7b7d3 100644
+index b49f2bf..0ea7084 100644
 --- a/src/streamlink_cli/argparser.py
 +++ b/src/streamlink_cli/argparser.py
 @@ -260,7 +260,7 @@ def build_parser():
@@ -25,10 +25,10 @@ index 5a4d1f7..9c7b7d3 100644
              Default is "no".
          """,
 diff --git a/src/streamlink_cli/main.py b/src/streamlink_cli/main.py
-index 97425c0..1b47fa9 100644
+index 7ebff99..0e9dba9 100644
 --- a/src/streamlink_cli/main.py
 +++ b/src/streamlink_cli/main.py
-@@ -1029,7 +1029,7 @@ def setup(parser: ArgumentParser) -> None:
+@@ -1043,7 +1043,7 @@ def setup(parser: ArgumentParser) -> None:
  def run(parser: ArgumentParser) -> int:
      exit_code = 0
  

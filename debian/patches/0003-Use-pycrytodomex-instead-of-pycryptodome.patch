@@ -17,7 +17,7 @@ Author: Alexis Murzeau <amubtdx@gmail.com>
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pyproject.toml b/pyproject.toml
-index 8b11caf..528e616 100644
+index 683c2f8..16a4688 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
 @@ -60,7 +60,7 @@ dependencies = [
